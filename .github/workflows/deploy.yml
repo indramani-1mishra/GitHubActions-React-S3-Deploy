@@ -46,3 +46,9 @@ jobs:
           aws cloudfront create-invalidation \
             --distribution-id E2HWFXXEGRX6FE \
             --paths "/*"
+            
+      - name: Debug GitHub OIDC context
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch reference: $GITHUB_REF"
+          echo "Event: $GITHUB_EVENT_NAME"
