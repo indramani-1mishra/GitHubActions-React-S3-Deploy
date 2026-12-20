@@ -7,7 +7,7 @@ on:
 permissions:
   id-token: write
   contents: read
-  
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -33,6 +33,6 @@ jobs:
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Deploy to S3
-        run: aws s3 sync ./dist s3://${{ secrets.AWS_S3_BUCKET }}
+        run: aws s3 sync ./dist s3://${{ secrets.DEPLOY_BUCKET }}
       - name: Invalidate CloudFront cache
         run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
